@@ -1,0 +1,20 @@
+{
+  "main": "index.html",
+  "preload": "preload/services.js",
+  "logo": "logo.png",
+  "development": {
+    "main": "http://localhost:5173"
+  },
+  "features": [
+    {
+      "code": "ssh-key",
+      "explain": "生成 SSH 密钥并部署公钥到 Linux 服务器",
+      "cmds": [
+        "ssh-key",
+        "ssh免密",
+        "公钥生成",
+        "SSH 公钥"
+      ]
+    }
+  ]
+}

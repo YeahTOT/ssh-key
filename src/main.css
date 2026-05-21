@@ -1,0 +1,401 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  background: #f5f7fb;
+  color: #162033;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #eef2f8;
+  color: #1d3557;
+  line-height: 1.2;
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e1e9f5;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #cfd8e6;
+  border-radius: 6px;
+  background: #fff;
+  color: #162033;
+  min-height: 38px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #3975c6;
+  box-shadow: 0 0 0 3px rgba(57, 117, 198, 0.14);
+}
+
+.app-shell {
+  width: min(1040px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 22px 0 36px;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+.app-header p {
+  margin: 8px 0 0;
+  color: #5c697d;
+}
+
+.tabbar {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.tabbar button {
+  background: transparent;
+  color: #526173;
+}
+
+.tabbar button.active {
+  background: #183b66;
+  color: #fff;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(320px, 0.9fr);
+  gap: 16px;
+}
+
+.panel {
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  background: #fff;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(22, 32, 51, 0.06);
+}
+
+.form-panel {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #233047;
+  font-weight: 600;
+}
+
+label span {
+  font-size: 13px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.port-grid {
+  grid-template-columns: 140px 1fr;
+}
+
+.check-row {
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  color: #4d5b70;
+  font-weight: 500;
+}
+
+.check-row input {
+  min-height: auto;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+
+.primary-action {
+  background: #1f6f55;
+  color: #fff;
+  min-height: 42px;
+  font-weight: 700;
+}
+
+.primary-action:hover:not(:disabled) {
+  background: #195d47;
+}
+
+.status-panel h2,
+.records-panel h2,
+.result-panel h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.log-box {
+  margin-top: 14px;
+  min-height: 210px;
+  border-radius: 7px;
+  background: #0f1724;
+  color: #d9e6f2;
+  padding: 14px;
+  overflow: auto;
+  line-height: 1.7;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+.muted {
+  color: #8a96a8;
+}
+
+.error-box {
+  margin-top: 12px;
+  border: 1px solid #ffd0d0;
+  border-radius: 7px;
+  background: #fff4f4;
+  color: #aa1f1f;
+  padding: 10px 12px;
+}
+
+.warning-panel {
+  margin-bottom: 16px;
+  border-color: #f2d08c;
+  background: #fff8e8;
+  color: #745014;
+  line-height: 1.6;
+}
+
+.records-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.records-toolbar {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 360px);
+  align-items: center;
+  gap: 16px;
+}
+
+.record-list {
+  display: grid;
+  gap: 12px;
+}
+
+.record-card {
+  border: 1px solid #e0e7f1;
+  border-radius: 8px;
+  padding: 14px;
+  background: #fbfcff;
+}
+
+.record-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.record-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.record-head p,
+.record-head span,
+.result-panel p {
+  margin: 5px 0 0;
+  color: #607086;
+  font-size: 13px;
+}
+
+.path-row {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) 58px;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.path-row span {
+  color: #536276;
+  font-size: 13px;
+}
+
+.path-row code {
+  display: block;
+  min-width: 0;
+  border-radius: 6px;
+  background: #eef3f8;
+  color: #243248;
+  padding: 9px 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+.path-row.important code {
+  background: #e8f6ef;
+  color: #174932;
+  font-weight: 700;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.button-row .danger {
+  background: #fff0f0;
+  color: #ad2424;
+}
+
+.empty-state {
+  border: 1px dashed #cfd8e6;
+  border-radius: 8px;
+  color: #6f7f92;
+  padding: 30px;
+  text-align: center;
+}
+
+.result-panel {
+  margin-top: 16px;
+}
+
+@media (max-width: 780px) {
+  .app-shell {
+    width: min(100vw - 20px, 1040px);
+    padding-top: 14px;
+  }
+
+  .app-header,
+  .workspace,
+  .records-toolbar {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .tabbar {
+    width: 100%;
+  }
+
+  .tabbar button {
+    flex: 1;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .path-row {
+    grid-template-columns: 1fr 58px;
+  }
+
+  .path-row span {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    background: #171b22;
+    color: #edf2f7;
+  }
+
+  input,
+  .panel,
+  .tabbar,
+  .record-card {
+    background: #202631;
+    border-color: #364254;
+    color: #edf2f7;
+  }
+
+  button {
+    background: #303948;
+    color: #e6edf6;
+  }
+
+  button:hover:not(:disabled) {
+    background: #3a4658;
+  }
+
+  .app-header p,
+  .record-head p,
+  .record-head span,
+  .result-panel p,
+  .path-row span,
+  .muted {
+    color: #a5b2c3;
+  }
+
+  .path-row code {
+    background: #141922;
+    color: #dce6f3;
+  }
+
+  .path-row.important code {
+    background: #18392c;
+    color: #b9f0d3;
+  }
+
+  .error-box {
+    background: #371d1d;
+    border-color: #6f3030;
+    color: #ffb9b9;
+  }
+
+  .warning-panel {
+    border-color: #755b26;
+    background: #302817;
+    color: #f6d28d;
+  }
+}
