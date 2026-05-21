@@ -6,6 +6,8 @@ const { spawnSync } = require('node:child_process')
 const { Client } = require('ssh2')
 
 const KEY_ROOT = path.join(os.homedir(), '.ssh', 'utools-ssh-key')
+const SSH_DIR = path.join(os.homedir(), '.ssh')
+const SSH_CONFIG_PATH = path.join(SSH_DIR, 'config')
 const DB_PREFIX = 'ssh-key-record:'
 
 function normalizeTarget (target) {
@@ -68,6 +70,60 @@ function saveRecord (record) {
   if (oldDoc && oldDoc._rev) doc._rev = oldDoc._rev
   window.utools.db.put(doc)
   return doc.data
+}
+
+function escapeSshConfigValue (value) {
+  return String(value).replace(/\\/g, '/').replace(/"/g, '\\"')
+}
+
+function buildDirectSshCommand (record) {
+  const portPart = Number(record.port) === 22 ? '' : ` -p ${record.port}`
+  return `ssh${portPart} ${record.user}@${record.host}`
+}
+
+function buildSshConfigBlock (record) {
+  const targetId = record.targetId || `${record.user}@${record.host}:${record.port}`
+  const identityFile = escapeSshConfigValue(record.privateKeyPath)
+
+  return [
+    `# >>> uTools ssh-key: ${targetId}`,
+    `Host ${record.host}`,
+    `  HostName ${record.host}`,
+    `  User ${record.user}`,
+    `  Port ${record.port}`,
+    `  IdentityFile "${identityFile}"`,
+    '  IdentitiesOnly yes',
+    `# <<< uTools ssh-key: ${targetId}`
+  ].join(os.EOL)
+}
+
+function removeManagedSshConfigBlock (content, targetId) {
+  const escapedTargetId = targetId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const pattern = new RegExp(`(?:\\r?\\n)?# >>> uTools ssh-key: ${escapedTargetId}[\\s\\S]*?# <<< uTools ssh-key: ${escapedTargetId}(?:\\r?\\n)?`, 'g')
+  return content.replace(pattern, os.EOL)
+}
+
+function upsertLocalSshConfig (record) {
+  fs.mkdirSync(SSH_DIR, { recursive: true })
+
+  const current = fs.existsSync(SSH_CONFIG_PATH)
+    ? fs.readFileSync(SSH_CONFIG_PATH, 'utf8')
+    : ''
+  const withoutOldBlock = removeManagedSshConfigBlock(current, record.targetId).trim()
+  const nextBlock = buildSshConfigBlock(record)
+  const nextContent = withoutOldBlock
+    ? `${nextBlock}${os.EOL}${os.EOL}${withoutOldBlock}${os.EOL}`
+    : `${nextBlock}${os.EOL}`
+
+  fs.writeFileSync(SSH_CONFIG_PATH, nextContent, 'utf8')
+
+  const updatedRecord = {
+    ...record,
+    sshConfigPath: SSH_CONFIG_PATH,
+    sshConfigHost: record.host,
+    directSshCommand: buildDirectSshCommand(record)
+  }
+  return saveRecord(updatedRecord)
 }
 
 function listRecords () {
@@ -288,6 +344,7 @@ window.services = {
     normalizeTarget,
     generateKey,
     installPublicKey,
+    upsertLocalSshConfig,
     testLogin,
     listRecords,
     getRecord,

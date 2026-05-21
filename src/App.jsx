@@ -20,6 +20,12 @@ function buildSshCommand (record) {
   return `ssh -i "${record.privateKeyPath}" -p ${record.port} ${record.user}@${record.host}`
 }
 
+function buildDirectSshCommand (record) {
+  if (!record) return ''
+  const portPart = Number(record.port) === 22 ? '' : ` -p ${record.port}`
+  return `ssh${portPart} ${record.user}@${record.host}`
+}
+
 function guessRemark (form) {
   const remote = form.remote.trim()
   const splitTarget = form.user.trim() && form.host.trim() ? `${form.user.trim()}@${form.host.trim()}` : ''
@@ -109,8 +115,11 @@ export default function App () {
       pushLog('正在测试密钥免密登录')
       await window.services.sshKey.testLogin(record, record.privateKeyPath)
 
-      pushLog('完成，后续可直接使用私钥路径登录')
-      setResult(record)
+      pushLog('正在写入本机 SSH config')
+      const updatedRecord = window.services.sshKey.upsertLocalSshConfig(record)
+
+      pushLog('完成，后续可直接使用 ssh 用户名@主机 登录')
+      setResult(updatedRecord)
       setForm((current) => ({ ...current, password: '', force: false }))
       refreshRecords()
     } catch (err) {
@@ -276,10 +285,12 @@ export default function App () {
 
                 <PathRow label='身份文件路径' value={record.privateKeyPath} onCopy={copy} />
                 <PathRow label='公钥文件路径' value={record.publicKeyPath} onCopy={copy} />
+                {record.sshConfigPath && <PathRow label='SSH 配置文件' value={record.sshConfigPath} onCopy={copy} />}
 
                 <div className='button-row'>
                   <button onClick={() => copy(record.privateKeyPath)}>复制私钥路径</button>
-                  <button onClick={() => copy(buildSshCommand(record))}>复制 SSH 命令</button>
+                  <button onClick={() => copy(record.directSshCommand || buildDirectSshCommand(record))}>复制直连命令</button>
+                  <button onClick={() => copy(buildSshCommand(record))}>复制 -i 命令</button>
                   <button onClick={() => window.services.sshKey.revealKey(record.privateKeyPath)}>打开位置</button>
                   <button disabled={busy} onClick={() => handleTestRecord(record)}>测试</button>
                   <button className='danger' onClick={() => handleRemoveRecord(record)}>删除记录</button>
@@ -294,11 +305,13 @@ export default function App () {
         <section className='panel result-panel'>
           <div>
             <h2>身份文件路径</h2>
-            <p>客户端界面请填写这个私钥路径，不是 .pub 文件。</p>
+            <p>已写入本机 SSH config，后续可直接使用直连命令登录。</p>
           </div>
           <PathRow label='私钥路径' value={result.privateKeyPath} onCopy={copy} important />
           <PathRow label='公钥路径' value={result.publicKeyPath} onCopy={copy} />
-          <PathRow label='SSH 测试命令' value={buildSshCommand(result)} onCopy={copy} />
+          {result.sshConfigPath && <PathRow label='SSH 配置文件' value={result.sshConfigPath} onCopy={copy} />}
+          <PathRow label='直连命令' value={result.directSshCommand || buildDirectSshCommand(result)} onCopy={copy} important />
+          <PathRow label='备用 -i 命令' value={buildSshCommand(result)} onCopy={copy} />
         </section>
       )}
     </main>
